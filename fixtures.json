@@ -1,0 +1,54 @@
+{
+  "generated": "2026-12-27T09:45:00+03:00",
+  "tz": "Asia/Riyadh",
+  "games": [
+    {
+      "id": "sample-001",
+      "leagueId": "saudi-pro-league",
+      "league": "Roshn Saudi League",
+      "start": "2026-12-26T20:00:00+03:00",
+      "home": "Al Hilal",
+      "away": "Al Shabab",
+      "homeScore": 2,
+      "awayScore": 1,
+      "status": "finished",
+      "statusText": "Full time"
+    },
+    {
+      "id": "sample-002",
+      "leagueId": "premier-league",
+      "league": "Premier League",
+      "start": "2026-12-26T22:00:00+03:00",
+      "home": "Liverpool",
+      "away": "Everton",
+      "homeScore": 3,
+      "awayScore": 0,
+      "status": "finished",
+      "statusText": "Full time"
+    },
+    {
+      "id": "sample-003",
+      "leagueId": "la-liga",
+      "league": "LaLiga",
+      "start": "2026-12-27T09:30:00+03:00",
+      "home": "Real Madrid",
+      "away": "Sevilla",
+      "homeScore": 1,
+      "awayScore": 1,
+      "status": "live",
+      "statusText": "Live - 63'"
+    },
+    {
+      "id": "sample-004",
+      "leagueId": "saudi-pro-league",
+      "league": "Roshn Saudi League",
+      "start": "2026-12-27T20:00:00+03:00",
+      "home": "Al Nassr",
+      "away": "Al Ittihad",
+      "homeScore": null,
+      "awayScore": null,
+      "status": "scheduled",
+      "statusText": "Scheduled"
+    }
+  ]
+}

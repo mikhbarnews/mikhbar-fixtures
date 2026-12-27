@@ -31,6 +31,8 @@ BACK_DAYS, FWD_DAYS = 2, 14
 LEAGUES = [
     dict(key='spl', leagueId=649, priority=1, league='الدوري السعودي',
          source='spl.com.sa', url='https://api-sdp.spl.com.sa'),
+    dict(key='egypt', leagueId=552, priority=2, league='الدوري المصري',
+         source='efa.com.eg (بيانات رسمية)', url='https://www.efa.com.eg'),
     dict(key='pl', leagueId=8, priority=3, league='الدوري الإنجليزي',
          source='premierleague.com', url='https://footballapi.pulselive.com/football'),
     dict(key='laliga', leagueId=11, priority=4, league='الدوري الإسباني',
@@ -281,7 +283,40 @@ def fetch_ucl(cfg, win_start, win_end):
     return out, 0
 
 
-FETCHERS = {'spl': fetch_spl, 'pl': fetch_pl, 'ucl': fetch_ucl}
+# --------------------------------------------------------------- Egyptian league
+# Only matches whose kickoff the EFA itself published are used. The EFA site sits
+# behind a bot check, so the announcement text is captured into inputs/egypt.json
+# and read here; times are Cairo local time as stated by the federation.
+def fetch_egypt(cfg, win_start, win_end):
+    path = os.path.join(HERE, 'inputs', 'egypt.json')
+    if not os.path.exists(path):
+        raise RuntimeError('no EFA input file (inputs/egypt.json)')
+    data = json.load(open(path, encoding='utf-8'))
+    try:
+        from zoneinfo import ZoneInfo
+        cairo = ZoneInfo('Africa/Cairo')
+    except Exception:
+        raise RuntimeError('zoneinfo/Africa/Cairo unavailable')
+    out = []
+    for i, m in enumerate(data.get('matches', [])):
+        hh, mm = [int(x) for x in m['time'].split(':')]
+        y, mo, d = [int(x) for x in m['date'].split('-')]
+        ko = datetime.datetime(y, mo, d, hh, mm, tzinfo=cairo)
+        if not (win_start <= ko <= win_end):
+            continue
+        # results are not published by the EFA feed we use, so a match is only
+        # listed while it is still ahead; after kickoff it is dropped rather
+        # than shown with a guessed status.
+        if ko <= datetime.datetime.now(datetime.timezone.utc):
+            continue
+        out.append(make_game(cfg, 'eg-%s-%s-%s' % (m['date'], m['time'].replace(':', ''),
+                                                   i), ko,
+                             m['home'], m['away'], None, None, 'scheduled',
+                             base_text('scheduled')))
+    return out, 0
+
+
+FETCHERS = {'spl': fetch_spl, 'pl': fetch_pl, 'ucl': fetch_ucl, 'egypt': fetch_egypt}
 
 
 # ---------------------------------------------------------------------- main

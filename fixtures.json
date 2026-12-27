@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T10:02:36+03:00",
+ "generated": "2026-12-27T10:08:51+03:00",
  "tz": "Asia/Riyadh",
  "games": [
   {
@@ -235,6 +235,32 @@
    "status": "scheduled",
    "statusText": "لم تبدأ",
    "league": "الدوري السعودي"
+  },
+  {
+   "id": "eg-2026-12-27-1700-0",
+   "leagueId": 552,
+   "priority": 2,
+   "start": "2026-12-27T18:00:00+03:00",
+   "home": "إنبي",
+   "away": "البنك الأهلي",
+   "homeScore": null,
+   "awayScore": null,
+   "status": "scheduled",
+   "statusText": "لم تبدأ",
+   "league": "الدوري المصري"
+  },
+  {
+   "id": "eg-2026-12-27-2000-1",
+   "leagueId": 552,
+   "priority": 2,
+   "start": "2026-12-27T21:00:00+03:00",
+   "home": "بيراميدز",
+   "away": "الزمالك",
+   "homeScore": null,
+   "awayScore": null,
+   "status": "scheduled",
+   "statusText": "لم تبدأ",
+   "league": "الدوري المصري"
   },
   {
    "id": "pl-129083",

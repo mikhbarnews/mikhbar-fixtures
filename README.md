@@ -27,6 +27,7 @@ https://raw.githubusercontent.com/mikhbarnews/mikhbar-fixtures/main/fixtures.jso
 
 | البطولة | leagueId | المصدر الرسمي |
 |---|---|---|
+| الدوري المصري | 552 | efa.com.eg — بيانات الاتحاد الرسمية (ملف `inputs/egypt.json`) |
 | الدوري السعودي | 649 | spl.com.sa (api-sdp.spl.com.sa) |
 | الدوري الإنجليزي | 8 | premierleague.com (footballapi.pulselive.com) |
 | الدوري الإسباني | 11 | laliga.com (apim.laliga.com) |
@@ -39,6 +40,11 @@ https://raw.githubusercontent.com/mikhbarnews/mikhbar-fixtures/main/fixtures.jso
 لتوقيت الرياض، مش من أي نص معروض على صفحة.
 
 `coverage.json` يسجّل لكل بطولة: المصدر، آخر مرة نجح الجمع، وعدد المباريات.
+
+**المصري:** موقع الاتحاد محمي بفحص بوت، فمفيش قراءة آلية. بنستخدم بس المباريات اللي
+الاتحاد نفسه نشر توقيتها في بياناته الرسمية، وبتتسجل في `inputs/egypt.json` مع لينك البيان.
+الوقت المذكور بتوقيت القاهرة وبيتحول للرياض. أي مباراة مفيش لها بيان رسمي بالتوقيت
+مش بتنزل في الملف.
 
 ## التشغيل
 

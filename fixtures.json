@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T21:52:56+03:00",
+ "generated": "2026-12-27T22:03:46+03:00",
  "tz": "Asia/Riyadh",
  "games": [
   {
@@ -529,10 +529,10 @@
    "start": "2026-12-27T22:00:00+03:00",
    "home": "كريستال بالاس",
    "away": "أرسنال",
-   "homeScore": null,
-   "awayScore": null,
-   "status": "scheduled",
-   "statusText": "لم تبدأ",
+   "homeScore": 0,
+   "awayScore": 0,
+   "status": "live",
+   "statusText": "الشوط الأول",
    "league": "الدوري الإنجليزي"
   },
   {

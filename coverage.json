@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T22:25:39+03:00",
+ "generated": "2026-12-27T22:36:27+03:00",
  "note": "هذا الملف سجل مصادر. الموقع يقرأ fixtures.json فقط.",
  "leagues": [
   {
@@ -8,7 +8,7 @@
    "league": "الدوري السعودي",
    "source": "spl.com.sa",
    "url": "https://api-sdp.spl.com.sa",
-   "lastSuccess": "2026-12-27T22:25:39+03:00",
+   "lastSuccess": "2026-12-27T22:36:27+03:00",
    "matchCount": 27,
    "ok": true
   },
@@ -18,7 +18,7 @@
    "league": "الدوري المصري",
    "source": "efa.com.eg (بيانات رسمية)",
    "url": "https://www.efa.com.eg",
-   "lastSuccess": "2026-12-27T22:25:39+03:00",
+   "lastSuccess": "2026-12-27T22:36:27+03:00",
    "matchCount": 4,
    "ok": true,
    "notes": [
@@ -33,7 +33,7 @@
    "league": "الدوري الإنجليزي",
    "source": "premierleague.com",
    "url": "https://footballapi.pulselive.com/football",
-   "lastSuccess": "2026-12-27T22:25:39+03:00",
+   "lastSuccess": "2026-12-27T22:36:27+03:00",
    "matchCount": 49,
    "ok": true
   },
@@ -43,7 +43,7 @@
    "league": "الدوري الإسباني",
    "source": "laliga.com",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T22:25:39+03:00",
+   "lastSuccess": "2026-12-27T22:36:27+03:00",
    "matchCount": 30,
    "ok": true
   },
@@ -53,7 +53,7 @@
    "league": "الدوري الإيطالي",
    "source": "laliga.com (Serie A feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T22:25:39+03:00",
+   "lastSuccess": "2026-12-27T22:36:27+03:00",
    "matchCount": 30,
    "ok": true
   },
@@ -63,7 +63,7 @@
    "league": "الدوري الألماني",
    "source": "laliga.com (Bundesliga feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T22:25:39+03:00",
+   "lastSuccess": "2026-12-27T22:36:27+03:00",
    "matchCount": 25,
    "ok": true
   },
@@ -73,7 +73,7 @@
    "league": "الدوري الفرنسي",
    "source": "laliga.com (Ligue 1 feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T22:25:39+03:00",
+   "lastSuccess": "2026-12-27T22:36:27+03:00",
    "matchCount": 17,
    "ok": true
   },
@@ -83,7 +83,7 @@
    "league": "دوري أبطال أوروبا",
    "source": "uefa.com",
    "url": "https://match.uefa.com/v5",
-   "lastSuccess": "2026-12-27T22:25:39+03:00",
+   "lastSuccess": "2026-12-27T22:36:27+03:00",
    "matchCount": 0,
    "ok": true
   }

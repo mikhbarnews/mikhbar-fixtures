@@ -32,7 +32,16 @@ LEAGUES = [
     dict(key='spl', leagueId=649, priority=1, league='الدوري السعودي',
          source='spl.com.sa', url='https://api-sdp.spl.com.sa'),
     dict(key='egypt', leagueId=552, priority=2, league='الدوري المصري',
-         source='efa.com.eg (بيانات رسمية)', url='https://www.efa.com.eg'),
+         source='efa.com.eg (بيانات رسمية)', url='https://www.efa.com.eg',
+         notes=['التوقيت المعلن في بيانات الاتحاد بتوقيت القاهرة (Africa/Cairo). '
+                'ودجت موقع الاتحاد يعرض نفس الأرقام (17:00 و20:00) لمباريات بيانها '
+                '«الخامسة مساءً» و«الثامنة مساءً»، أي أنه بتوقيت القاهرة لا الرياض. '
+                'الفرق إلى الرياض: +1 ساعة شتاءً (UTC+2 مقابل UTC+3) وصفر صيفًا '
+                'خلال التوقيت الصيفي المصري.',
+                'المباراة تُسحب من الملف بعد انطلاقها لأن الاتحاد لا ينشر نتائج رسمية '
+                'على الموقع، فلا نعرض حالة غير مؤكدة.',
+                'التغطية يوم أو يومان قدام فقط: بيانات «حكام مباريات الجولة» تنزل قبل '
+                'المباريات بيوم وتغطي مباريات اليوم التالي.']),
     dict(key='pl', leagueId=8, priority=3, league='الدوري الإنجليزي',
          source='premierleague.com', url='https://footballapi.pulselive.com/football'),
     dict(key='laliga', leagueId=11, priority=4, league='الدوري الإسباني',
@@ -353,16 +362,21 @@ def main():
             entry = dict(leagueId=cfg['leagueId'], priority=cfg['priority'],
                          league=cfg['league'], source=cfg['source'], url=cfg['url'],
                          lastSuccess=iso(now), matchCount=len(got), ok=True)
+            if cfg.get('notes'):
+                entry['notes'] = cfg['notes']
             if skipped:
                 entry['skippedUnknownStatus'] = skipped
             coverage.append(entry)
         except Exception as e:                       # noqa: BLE001
             kept = prev_by_league.get(cfg['leagueId'], [])
             games.extend(kept)
-            coverage.append(dict(leagueId=cfg['leagueId'], priority=cfg['priority'],
-                                 league=cfg['league'], source=cfg['source'],
-                                 url=cfg['url'], lastSuccess=None,
-                                 matchCount=len(kept), ok=False, error=str(e)[:300]))
+            entry = dict(leagueId=cfg['leagueId'], priority=cfg['priority'],
+                         league=cfg['league'], source=cfg['source'],
+                         url=cfg['url'], lastSuccess=None,
+                         matchCount=len(kept), ok=False, error=str(e)[:300])
+            if cfg.get('notes'):
+                entry['notes'] = cfg['notes']
+            coverage.append(entry)
 
     name_by_id = {l['leagueId']: l['league'] for l in LEAGUES}
     for g in games:
@@ -375,7 +389,9 @@ def main():
         json.dump(doc, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
     with open(os.path.join(HERE, 'coverage.json'), 'w', encoding='utf-8') as fh:
-        json.dump({'generated': iso(now), 'leagues': coverage}, fh,
+        json.dump({'generated': iso(now),
+                   'note': 'هذا الملف سجل مصادر. الموقع يقرأ fixtures.json فقط.',
+                   'leagues': coverage}, fh,
                   ensure_ascii=False, indent=1)
         fh.write('\n')
 

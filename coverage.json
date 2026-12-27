@@ -1,5 +1,6 @@
 {
- "generated": "2026-12-27T10:08:51+03:00",
+ "generated": "2026-12-27T10:09:35+03:00",
+ "note": "هذا الملف سجل مصادر. الموقع يقرأ fixtures.json فقط.",
  "leagues": [
   {
    "leagueId": 649,
@@ -7,7 +8,7 @@
    "league": "الدوري السعودي",
    "source": "spl.com.sa",
    "url": "https://api-sdp.spl.com.sa",
-   "lastSuccess": "2026-12-27T10:08:51+03:00",
+   "lastSuccess": "2026-12-27T10:09:35+03:00",
    "matchCount": 18,
    "ok": true
   },
@@ -17,9 +18,14 @@
    "league": "الدوري المصري",
    "source": "efa.com.eg (بيانات رسمية)",
    "url": "https://www.efa.com.eg",
-   "lastSuccess": "2026-12-27T10:08:51+03:00",
+   "lastSuccess": "2026-12-27T10:09:35+03:00",
    "matchCount": 2,
-   "ok": true
+   "ok": true,
+   "notes": [
+    "التوقيت المعلن في بيانات الاتحاد بتوقيت القاهرة (Africa/Cairo). ودجت موقع الاتحاد يعرض نفس الأرقام (17:00 و20:00) لمباريات بيانها «الخامسة مساءً» و«الثامنة مساءً»، أي أنه بتوقيت القاهرة لا الرياض. الفرق إلى الرياض: +1 ساعة شتاءً (UTC+2 مقابل UTC+3) وصفر صيفًا خلال التوقيت الصيفي المصري.",
+    "المباراة تُسحب من الملف بعد انطلاقها لأن الاتحاد لا ينشر نتائج رسمية على الموقع، فلا نعرض حالة غير مؤكدة.",
+    "التغطية يوم أو يومان قدام فقط: بيانات «حكام مباريات الجولة» تنزل قبل المباريات بيوم وتغطي مباريات اليوم التالي."
+   ]
   },
   {
    "leagueId": 8,
@@ -27,7 +33,7 @@
    "league": "الدوري الإنجليزي",
    "source": "premierleague.com",
    "url": "https://footballapi.pulselive.com/football",
-   "lastSuccess": "2026-12-27T10:08:51+03:00",
+   "lastSuccess": "2026-12-27T10:09:35+03:00",
    "matchCount": 40,
    "ok": true
   },
@@ -37,7 +43,7 @@
    "league": "الدوري الإسباني",
    "source": "laliga.com",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T10:08:51+03:00",
+   "lastSuccess": "2026-12-27T10:09:35+03:00",
    "matchCount": 14,
    "ok": true
   },
@@ -47,7 +53,7 @@
    "league": "الدوري الإيطالي",
    "source": "laliga.com (Serie A feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T10:08:51+03:00",
+   "lastSuccess": "2026-12-27T10:09:35+03:00",
    "matchCount": 23,
    "ok": true
   },
@@ -57,7 +63,7 @@
    "league": "الدوري الألماني",
    "source": "laliga.com (Bundesliga feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T10:08:51+03:00",
+   "lastSuccess": "2026-12-27T10:09:35+03:00",
    "matchCount": 7,
    "ok": true
   },
@@ -67,7 +73,7 @@
    "league": "الدوري الفرنسي",
    "source": "laliga.com (Ligue 1 feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T10:08:51+03:00",
+   "lastSuccess": "2026-12-27T10:09:35+03:00",
    "matchCount": 9,
    "ok": true
   },
@@ -77,7 +83,7 @@
    "league": "دوري أبطال أوروبا",
    "source": "uefa.com",
    "url": "https://match.uefa.com/v5",
-   "lastSuccess": "2026-12-27T10:08:51+03:00",
+   "lastSuccess": "2026-12-27T10:09:35+03:00",
    "matchCount": 0,
    "ok": true
   }

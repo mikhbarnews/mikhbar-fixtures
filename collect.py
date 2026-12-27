@@ -127,6 +127,31 @@ def base_text(status):
             'postponed': 'مؤجل', 'cancelled': 'ملغاة'}.get(status)
 
 
+
+# A match cannot stay "live" for ever: if a source stops updating, a match that
+# kicked off more than LIVE_MAX minutes ago is closed out instead of showing a
+# wrong live state. UEFA knockouts can run to extra time and penalties.
+LIVE_MAX = {'ucl': 160}
+LIVE_MAX_DEFAULT = 115
+
+
+def close_stale_live(games, now):
+    closed = 0
+    for g in games:
+        if g.get('status') != 'live':
+            continue
+        try:
+            start = datetime.datetime.fromisoformat(g['start'])
+        except Exception:
+            continue
+        age = (now - start).total_seconds() / 60.0
+        if age > LIVE_MAX.get(g.get('leagueId'), LIVE_MAX_DEFAULT):
+            g['status'] = 'finished'
+            g['statusText'] = 'انتهت'
+            closed += 1
+    return closed
+
+
 def make_game(cfg, mid, ko, home, away, hs, as_, status, text):
     return dict(id=mid, leagueId=cfg['leagueId'], priority=cfg['priority'],
                 start=iso(ko), home=ar(home), away=ar(away),
@@ -382,6 +407,8 @@ def main():
                 entry['notes'] = cfg['notes']
             coverage.append(entry)
 
+    closed = close_stale_live(games, now)
+
     name_by_id = {l['leagueId']: l['league'] for l in LEAGUES}
     for g in games:
         g['league'] = name_by_id.get(g['leagueId'], g.get('league', ''))
@@ -392,6 +419,8 @@ def main():
     with open(prev_path, 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
+    if closed:
+        print('closed %d stale live match(es)' % closed)
     with open(os.path.join(HERE, 'coverage.json'), 'w', encoding='utf-8') as fh:
         json.dump({'generated': iso(now),
                    'note': 'هذا الملف سجل مصادر. الموقع يقرأ fixtures.json فقط.',

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T18:08:20+03:00",
+ "generated": "2026-12-27T20:47:36+03:00",
  "tz": "Asia/Riyadh",
  "games": [
   {
@@ -516,10 +516,10 @@
    "start": "2026-12-27T17:00:00+03:00",
    "home": "كوفنتري سيتي",
    "away": "تشيلسي",
-   "homeScore": 0,
-   "awayScore": 1,
-   "status": "live",
-   "statusText": "الشوط الثاني",
+   "homeScore": 1,
+   "awayScore": 3,
+   "status": "finished",
+   "statusText": "انتهت",
    "league": "الدوري الإنجليزي"
   },
   {
@@ -529,10 +529,10 @@
    "start": "2026-12-27T19:30:00+03:00",
    "home": "مانشستر يونايتد",
    "away": "نوتنغهام فورست",
-   "homeScore": null,
-   "awayScore": null,
-   "status": "scheduled",
-   "statusText": "لم تبدأ",
+   "homeScore": 2,
+   "awayScore": 0,
+   "status": "live",
+   "statusText": "الشوط الثاني",
    "league": "الدوري الإنجليزي"
   },
   {
@@ -1036,6 +1036,19 @@
    "start": "2027-01-17T17:00:00+03:00",
    "home": "بورنموث",
    "away": "إيبسويتش تاون",
+   "homeScore": null,
+   "awayScore": null,
+   "status": "scheduled",
+   "statusText": "لم تبدأ",
+   "league": "الدوري الإنجليزي"
+  },
+  {
+   "id": "pl-129132",
+   "leagueId": 8,
+   "priority": 3,
+   "start": "2027-01-17T19:30:00+03:00",
+   "home": "توتنهام هوتسبير",
+   "away": "ليدز يونايتد",
    "homeScore": null,
    "awayScore": null,
    "status": "scheduled",
@@ -2135,6 +2148,19 @@
    "league": "الدوري الألماني"
   },
   {
+   "id": "bundesliga-104241",
+   "leagueId": 25,
+   "priority": 6,
+   "start": "2027-01-17T19:30:00+03:00",
+   "home": "باير ليفركوزن",
+   "away": "شالكه",
+   "homeScore": null,
+   "awayScore": null,
+   "status": "scheduled",
+   "statusText": "لم تبدأ",
+   "league": "الدوري الألماني"
+  },
+  {
    "id": "ligue1-101689",
    "leagueId": 35,
    "priority": 7,
@@ -2336,6 +2362,19 @@
    "start": "2027-01-17T17:00:00+03:00",
    "home": "باريس إف سي",
    "away": "تولوز",
+   "homeScore": null,
+   "awayScore": null,
+   "status": "scheduled",
+   "statusText": "لم تبدأ",
+   "league": "الدوري الفرنسي"
+  },
+  {
+   "id": "ligue1-101702",
+   "leagueId": 35,
+   "priority": 7,
+   "start": "2027-01-17T19:15:00+03:00",
+   "home": "موناكو",
+   "away": "بريست",
    "homeScore": null,
    "awayScore": null,
    "status": "scheduled",

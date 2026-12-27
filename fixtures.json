@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T20:58:47+03:00",
+ "generated": "2026-12-27T21:09:39+03:00",
  "tz": "Asia/Riyadh",
  "games": [
   {
@@ -352,19 +352,6 @@
    "status": "scheduled",
    "statusText": "لم تبدأ",
    "league": "الدوري السعودي"
-  },
-  {
-   "id": "eg-2026-12-27-2000-1",
-   "leagueId": 552,
-   "priority": 2,
-   "start": "2026-12-27T21:00:00+03:00",
-   "home": "بيراميدز",
-   "away": "الزمالك",
-   "homeScore": null,
-   "awayScore": null,
-   "status": "scheduled",
-   "statusText": "لم تبدأ",
-   "league": "الدوري المصري"
   },
   {
    "id": "eg-2026-12-28-1700-2",

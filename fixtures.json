@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:30:00+03:00",
+ "generated": "2026-12-27T18:08:20+03:00",
  "tz": "Asia/Riyadh",
  "games": [
   {
@@ -354,19 +354,6 @@
    "league": "الدوري السعودي"
   },
   {
-   "id": "eg-2026-12-27-1700-0",
-   "leagueId": 552,
-   "priority": 2,
-   "start": "2026-12-27T18:00:00+03:00",
-   "home": "إنبي",
-   "away": "البنك الأهلي",
-   "homeScore": null,
-   "awayScore": null,
-   "status": "scheduled",
-   "statusText": "لم تبدأ",
-   "league": "الدوري المصري"
-  },
-  {
    "id": "eg-2026-12-27-2000-1",
    "leagueId": 552,
    "priority": 2,
@@ -529,10 +516,10 @@
    "start": "2026-12-27T17:00:00+03:00",
    "home": "كوفنتري سيتي",
    "away": "تشيلسي",
-   "homeScore": null,
-   "awayScore": null,
-   "status": "scheduled",
-   "statusText": "لم تبدأ",
+   "homeScore": 0,
+   "awayScore": 1,
+   "status": "live",
+   "statusText": "الشوط الثاني",
    "league": "الدوري الإنجليزي"
   },
   {
@@ -1036,6 +1023,19 @@
    "start": "2027-01-16T20:30:00+03:00",
    "home": "أستون فيلا",
    "away": "مانشستر يونايتد",
+   "homeScore": null,
+   "awayScore": null,
+   "status": "scheduled",
+   "statusText": "لم تبدأ",
+   "league": "الدوري الإنجليزي"
+  },
+  {
+   "id": "pl-129124",
+   "leagueId": 8,
+   "priority": 3,
+   "start": "2027-01-17T17:00:00+03:00",
+   "home": "بورنموث",
+   "away": "إيبسويتش تاون",
    "homeScore": null,
    "awayScore": null,
    "status": "scheduled",
@@ -2122,6 +2122,19 @@
    "league": "الدوري الألماني"
   },
   {
+   "id": "bundesliga-104247",
+   "leagueId": 25,
+   "priority": 6,
+   "start": "2027-01-17T17:30:00+03:00",
+   "home": "فيردر بريمن",
+   "away": "إلفرسبيرغ",
+   "homeScore": null,
+   "awayScore": null,
+   "status": "scheduled",
+   "statusText": "لم تبدأ",
+   "league": "الدوري الألماني"
+  },
+  {
    "id": "ligue1-101689",
    "leagueId": 35,
    "priority": 7,
@@ -2310,6 +2323,19 @@
    "start": "2027-01-16T22:45:00+03:00",
    "home": "نيس",
    "away": "لوهافر",
+   "homeScore": null,
+   "awayScore": null,
+   "status": "scheduled",
+   "statusText": "لم تبدأ",
+   "league": "الدوري الفرنسي"
+  },
+  {
+   "id": "ligue1-101704",
+   "leagueId": 35,
+   "priority": 7,
+   "start": "2027-01-17T17:00:00+03:00",
+   "home": "باريس إف سي",
+   "away": "تولوز",
    "homeScore": null,
    "awayScore": null,
    "status": "scheduled",

@@ -33,6 +33,7 @@ LEAGUES = [
          source='spl.com.sa', url='https://api-sdp.spl.com.sa'),
     dict(key='egypt', leagueId=552, priority=2, league='الدوري المصري',
          source='efa.com.eg (بيانات رسمية)', url='https://www.efa.com.eg',
+         carry_over=False,
          notes=['التوقيت المعلن في بيانات الاتحاد بتوقيت القاهرة (Africa/Cairo). '
                 'ودجت موقع الاتحاد يعرض نفس الأرقام (17:00 و20:00) لمباريات بيانها '
                 '«الخامسة مساءً» و«الثامنة مساءً»، أي أنه بتوقيت القاهرة لا الرياض. '
@@ -351,7 +352,10 @@ def main():
             fn = FETCHERS.get(cfg['key'], fetch_laliga)
             got, skipped = fn(cfg, win_start, win_end)
             have = {g['id'] for g in got}
-            for old in prev_by_league.get(cfg['leagueId'], []):
+            # Egypt manages its own lifecycle: a match is dropped once it kicks
+            # off, so a previous copy must not be carried back in as scheduled.
+            for old in (prev_by_league.get(cfg['leagueId'], [])
+                        if cfg.get('carry_over', True) else []):
                 try:
                     old_start = datetime.datetime.fromisoformat(old['start'])
                 except Exception:

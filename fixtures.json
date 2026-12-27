@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T21:20:30+03:00",
+ "generated": "2026-12-27T21:31:19+03:00",
  "tz": "Asia/Riyadh",
  "games": [
   {
@@ -518,8 +518,8 @@
    "away": "نوتنغهام فورست",
    "homeScore": 2,
    "awayScore": 0,
-   "status": "live",
-   "statusText": "الشوط الثاني",
+   "status": "finished",
+   "statusText": "انتهت",
    "league": "الدوري الإنجليزي"
   },
   {

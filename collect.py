@@ -25,7 +25,7 @@ SPL_COMP = 'spl::Football_Competition::47d9987fd5044e0dba6c6c1df7d6cfa8'
 RIYADH = datetime.timezone(datetime.timedelta(hours=3))
 SEASON = 2026                                      # 2026/27 season year (laliga.com)
 UCL_SEASON = 2027                                  # seasonYear = year the season ends
-BACK_DAYS, FWD_DAYS = 2, 14
+BACK_DAYS, FWD_DAYS = 2, 21
 
 # priority: 1 = most important for an Arabic audience, ascending.
 LEAGUES = [

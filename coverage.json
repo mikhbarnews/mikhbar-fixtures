@@ -1,49 +1,74 @@
 {
- "generated": "2026-12-27T09:55:52+03:00",
+ "generated": "2026-12-27T10:02:36+03:00",
  "leagues": [
   {
+   "leagueId": 649,
+   "priority": 1,
+   "league": "الدوري السعودي",
+   "source": "spl.com.sa",
+   "url": "https://api-sdp.spl.com.sa",
+   "lastSuccess": "2026-12-27T10:02:36+03:00",
+   "matchCount": 18,
+   "ok": true
+  },
+  {
    "leagueId": 8,
+   "priority": 3,
    "league": "الدوري الإنجليزي",
    "source": "premierleague.com",
    "url": "https://footballapi.pulselive.com/football",
-   "lastSuccess": "2026-12-27T09:55:52+03:00",
+   "lastSuccess": "2026-12-27T10:02:36+03:00",
    "matchCount": 40,
    "ok": true
   },
   {
    "leagueId": 11,
+   "priority": 4,
    "league": "الدوري الإسباني",
    "source": "laliga.com",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T09:55:52+03:00",
+   "lastSuccess": "2026-12-27T10:02:36+03:00",
    "matchCount": 14,
    "ok": true
   },
   {
    "leagueId": 17,
+   "priority": 5,
    "league": "الدوري الإيطالي",
    "source": "laliga.com (Serie A feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T09:55:52+03:00",
+   "lastSuccess": "2026-12-27T10:02:36+03:00",
    "matchCount": 23,
    "ok": true
   },
   {
    "leagueId": 25,
+   "priority": 6,
    "league": "الدوري الألماني",
    "source": "laliga.com (Bundesliga feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T09:55:52+03:00",
+   "lastSuccess": "2026-12-27T10:02:36+03:00",
    "matchCount": 7,
    "ok": true
   },
   {
    "leagueId": 35,
+   "priority": 7,
    "league": "الدوري الفرنسي",
    "source": "laliga.com (Ligue 1 feed)",
    "url": "https://apim.laliga.com/public-service/api/v1",
-   "lastSuccess": "2026-12-27T09:55:52+03:00",
+   "lastSuccess": "2026-12-27T10:02:36+03:00",
    "matchCount": 9,
+   "ok": true
+  },
+  {
+   "leagueId": "ucl",
+   "priority": 8,
+   "league": "دوري أبطال أوروبا",
+   "source": "uefa.com",
+   "url": "https://match.uefa.com/v5",
+   "lastSuccess": "2026-12-27T10:02:36+03:00",
+   "matchCount": 0,
    "ok": true
   }
  ]

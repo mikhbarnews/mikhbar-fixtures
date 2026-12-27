@@ -19,16 +19,24 @@ https://raw.githubusercontent.com/mikhbarnews/mikhbar-fixtures/main/fixtures.jso
 - `status`: scheduled / live / finished / postponed / cancelled.
 - `statusText`: نص عربي يظهر مكان الوقت (لم تبدأ، الشوط الأول، الشوط الثاني، انتهت، مؤجل).
 - `leagueId`: 552 مصري، 649 سعودي، 8 إنجليزي، 11 إسباني، 17 إيطالي، 25 ألماني، 35 فرنسي.
+  البطولات اللي ملهاش رقم متفق عليه بتاخد معرّف نصي (مثال: `ucl`).
+- `priority`: رقم ترتيب البطولة (١ = الأهم للجمهور العربي، وبعدين تصاعدي). الترتيب في الملف
+  مبني عليه، فمش محتاجين أرقام leagueId عشان الترتيب.
 
 ## المصادر
 
 | البطولة | leagueId | المصدر الرسمي |
 |---|---|---|
+| الدوري السعودي | 649 | spl.com.sa (api-sdp.spl.com.sa) |
 | الدوري الإنجليزي | 8 | premierleague.com (footballapi.pulselive.com) |
 | الدوري الإسباني | 11 | laliga.com (apim.laliga.com) |
 | الدوري الإيطالي | 17 | تغذية laliga.com لسيري آ |
 | الدوري الألماني | 25 | تغذية laliga.com للبوندسليغا |
 | الدوري الفرنسي | 35 | تغذية laliga.com للدوري الفرنسي |
+| دوري أبطال أوروبا | ucl | uefa.com (match.uefa.com) |
+
+الأوقات كلها بتتحول من توقيت المصدر بـUTC (matchDateUtc / kickoff.millis / kickOffTime.dateTime)
+لتوقيت الرياض، مش من أي نص معروض على صفحة.
 
 `coverage.json` يسجّل لكل بطولة: المصدر، آخر مرة نجح الجمع، وعدد المباريات.
 

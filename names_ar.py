@@ -56,4 +56,12 @@ NAMES_AR = {
  "Paris FC": "باريس إف سي", "Troyes": "تروا", "Metz": "ميتز",
  "Reims": "ريمس", "Montpellier": "مونبلييه", "Nantes": "نانت",
  "Saint-Étienne": "سانت إتيان",
+
+ # Saudi Pro League (spl.com.sa SDP API)
+ "Abha": "أبها", "Al Ahli": "الأهلي", "Al Ettifaq": "الاتفاق",
+ "Al Faisaly": "الفيصلي", "Al Fateh": "الفتح", "Al Fayha": "الفيحاء",
+ "Al Hazem": "الحزم", "Al Hilal": "الهلال", "Al Ittihad": "الاتحاد",
+ "Al Khaleej": "الخليج", "Al Kholood": "الخلود", "Al Nassr": "النصر",
+ "Al Qadsiah": "القادسية", "Al Riyadh": "الرياض", "Al Shabab": "الشباب",
+ "Al Taawoun": "التعاون", "Diriyah": "الدرعية", "NEOM SC": "نيوم",
 }

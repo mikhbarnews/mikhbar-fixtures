@@ -2,6 +2,8 @@ name: Bing URL submission
 
 # Submits the newest mikhbar.com post URLs to the Bing Webmaster URL Submission API
 # every 2 hours, and commits the updated state file so the same URL is never sent twice.
+# The batch is capped by the site's remaining daily quota, which Bing reports in
+# GetUrlSubmissionQuota; submitting more than the remaining quota returns HTTP 400.
 
 on:
   schedule:
@@ -26,13 +28,14 @@ jobs:
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, re, sys, urllib.parse, urllib.request
+          import json, os, re, sys, urllib.error, urllib.parse, urllib.request
           from datetime import datetime, timezone
 
           SITE_URL = "https://www.mikhbar.com"
           SITEMAP = "https://www.mikhbar.com/sitemap.xml"
           STATE_PATH = "bing-submitted.json"
           MAX_PER_RUN = 20
+          MAX_CANDIDATES = 60
           API = "https://ssl.bing.com/webmaster/api.svc/json/"
 
           def log(msg):
@@ -52,17 +55,25 @@ jobs:
               headers={"Host": "ssl.bing.com"},
           )
           log(f"quota HTTP {status}: {body}")
+          try:
+              quota = int(json.loads(body)["d"]["DailyQuota"])
+          except Exception:
+              quota = 0
+          log(f"remaining daily quota: {quota}")
+          if quota <= 0:
+              log("daily quota exhausted; nothing submitted this run")
+              raise SystemExit(0)
 
           status, body = http(SITEMAP)
           if status != 200:
               sys.exit(f"sitemap fetch failed: HTTP {status}")
-          seen, urls = set(), []
+          seen, candidates = set(), []
           for u in re.findall(r"https://www\.mikhbar\.com/[^\s<>\"]+\.html", body):
               if u in seen:
                   continue
               seen.add(u)
-              urls.append(u)
-              if len(urls) >= MAX_PER_RUN:
+              candidates.append(u)
+              if len(candidates) >= MAX_CANDIDATES:
                   break
 
           try:
@@ -71,17 +82,27 @@ jobs:
           except (FileNotFoundError, json.JSONDecodeError):
               state = set()
 
-          todo = [u for u in urls if u not in state]
+          todo = [u for u in candidates if u not in state][:MAX_PER_RUN][:quota]
           if not todo:
-              log("nothing new in the newest 20; skipping")
+              log("nothing new in the newest candidates; skipping")
               raise SystemExit(0)
+          log(f"submitting {len(todo)} urls (quota {quota})")
 
           data = json.dumps({"siteUrl": SITE_URL, "urlList": todo}).encode("utf-8")
-          status, body = http(
-              f"{API}SubmitUrlBatch?apikey={key}",
-              data=data,
-              headers={"Host": "ssl.bing.com", "Content-Type": "application/json; charset=utf-8"},
-          )
+          try:
+              status, body = http(
+                  f"{API}SubmitUrlBatch?apikey={key}",
+                  data=data,
+                  headers={"Host": "ssl.bing.com", "Content-Type": "application/json; charset=utf-8"},
+              )
+          except urllib.error.HTTPError as e:
+              detail = e.read().decode("utf-8", "replace")[:400]
+              log(f"submit rejected HTTP {e.code}: {detail}")
+              if e.code in (400, 429):
+                  print(f"::warning::Bing rejected the batch (HTTP {e.code}); quota or rate limit. Nothing recorded.")
+                  raise SystemExit(0)
+              raise
+
           log(f"submit HTTP {status} for {len(todo)} urls: {body}")
           if status == 200:
               state.update(todo)
